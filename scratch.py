@@ -4,6 +4,14 @@ from services.veritabani import VeritabaniYoneticisi
 
 db = VeritabaniYoneticisi()
 
-id_ = db.gorev_ekle(Gorev("Silme testi", datetime(2026, 10, 6, 10, 0)))
-print(db.gorev_sil(id_))     # True
-print(db.gorev_sil(id_))     # False
+db.gorev_ekle(Gorev("A", datetime(2026, 10, 5, 10, 0), kategori="is"))
+db.gorev_ekle(Gorev("B", datetime(2026, 10, 6, 10, 0), kategori="spor"))
+db.gorev_ekle(Gorev("C", datetime(2026, 10, 7, 10, 0), kategori="is"))
+
+print(len(db.gorevleri_getir()))                                   # hepsi
+print(len(db.gorevleri_getir(kategori="is")))                      # 2 beklenir (A ve C)
+print(len(db.gorevleri_getir(baslangic=datetime(2026, 10, 6),
+                             bitis=datetime(2026, 10, 7))))        # 1 beklenir (sadece B)
+
+for g in db.gorevleri_getir(baslangic=datetime(2026, 10, 5), bitis=datetime(2026, 10, 6)):
+    print(g.baslik, g.tarih_saat)

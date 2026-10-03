@@ -49,9 +49,26 @@ class VeritabaniYoneticisi:
 
 
 
-    def gorevleri_getir(self):
+    def gorevleri_getir(self, baslangic=None, bitis=None, kategori=None):
 
-        cursor = self.gorevler.find({"user_id": self.user_id}).sort("tarih_saat",1) #1 kucukten buyuk -1 buyukten kucuk sıralama
+        filtre = {"user_id": self.user_id}
+
+        if kategori:
+            filtre["kategori"] = kategori
+
+        aralik = {}
+
+        if baslangic:
+            aralik["$gte"] = baslangic
+
+        if bitis:
+            aralik["$lt"] = bitis
+
+        if aralik:
+            filtre["tarih_saat"] = aralik
+
+
+        cursor = self.gorevler.find(filtre).sort("tarih_saat",1) #1 kucukten buyuk -1 buyukten kucuk sıralama
 
         liste = []
 

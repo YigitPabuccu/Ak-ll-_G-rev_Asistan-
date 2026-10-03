@@ -59,9 +59,22 @@ class VeritabaniYoneticisi:
             liste.append(Gorev.from_dict(d)) #from_dict sozlugu neseneye ceviriyor to_dict nesneyı sozluge ceviriyor
         return liste 
 
+
+
     def gorev_guncelle(self, gorev_id, alanlar):
-        pass
+
+        filtre = {"_id":ObjectId(gorev_id) , "user_id": self.user_id }
+        sonuc = self.gorevler.update_one(filtre, {"$set": alanlar})
+
+        return sonuc.matched_count == 1
+
+
+
 
     def gorev_sil(self, gorev_id):
-        pass
+
+        filtre = {"_id":ObjectId(gorev_id) , "user_id": self.user_id }
+
+        sonuc = self.gorevler.delete_one(filtre)
+        return sonuc.deleted_count == 1
 

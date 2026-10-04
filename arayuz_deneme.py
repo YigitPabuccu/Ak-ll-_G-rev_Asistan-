@@ -19,6 +19,7 @@ window.resize(1000, 700)
 etiket = QLabel("Merhaba", window)
 ekle = QPushButton("Ekle", window)
 sil = QPushButton("Sil", window)
+tamamlandi = QPushButton("Tamamlandi", window)
 liste_widget = QListWidget(window)
 
 #Etiket özellikleri
@@ -44,6 +45,10 @@ ekle.move(300, 10)
 sil.move(300, 40)
 
 
+#Tamamlandı özellikleri
+tamamlandi.move(290, 70)
+tamamlandi.resize(100,30)
+
 
 def listeyi_yenile ():
 
@@ -58,7 +63,11 @@ def listeyi_yenile ():
 
     for g in gorevler_listesi:
 
-        liste_widget.addItem(g.baslik)
+        if g.tamamlandi:
+            liste_widget.addItem("[✓] " + g.baslik)
+
+        else:
+            liste_widget.addItem(g.baslik)
 
 
 def ekle_tiklandi():
@@ -89,8 +98,24 @@ def sil_tiklandi():
     listeyi_yenile()
 
 
+
+
+def tamamlandi_tiklandi():
+
+    satir = liste_widget.currentRow()
+
+    if satir == -1:
+        return
+
+    secilen = gorevler_listesi[satir]
+    db.gorev_guncelle(secilen.id, {"tamamlandi": True})
+
+    listeyi_yenile()
+
+
 ekle.clicked.connect(ekle_tiklandi)
 sil.clicked.connect(sil_tiklandi)
+tamamlandi.clicked.connect(tamamlandi_tiklandi)
 
 listeyi_yenile()
     
